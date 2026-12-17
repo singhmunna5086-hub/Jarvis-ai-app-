@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#07111f;
+ color:#00eaff;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+.container{padding:35px 15px}
+h1{
+ font-size:35px;
+ text-shadow:0 0 15px cyan;
+}
+.circle{
+ width:180px;
+ height:180px;
+ border:4px solid #00eaff;
+ border-radius:50%;
+ margin:35px auto;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:65px;
+ box-shadow:0 0 30px cyan;
+}
+button{
+ background:#00cfff;
+ color:#00111f;
+ border:0;
+ border-radius:10px;
+ padding:15px 22px;
+ font-size:17px;
+ margin:8px;
+}
+#output{
+ margin:25px auto;
+ padding:18px;
+ border:1px solid #00eaff;
+ border-radius:12px;
+ max-width:500px;
+ min-height:80px;
+}
+input{
+ padding:14px;
+ width:65%;
+ border-radius:8px;
+ border:1px solid cyan;
+ background:#102438;
+ color:white;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>JARVIS AI</h1>
+<p>YOUR PERSONAL ASSISTANT</p>
+
+<div class="circle">🤖</div>
+
+<button onclick="startListening()">🎤 बोलकर पूछें</button>
+
+<div id="output">नमस्ते! मैं JARVIS हूँ।</div>
+
+<input id="question" placeholder="अपना सवाल लिखें">
+<button onclick="ask()">पूछें</button>
+</div>
+
+<script>
+function speak(text){
+ let msg=new SpeechSynthesisUtterance(text);
+ msg.lang="hi-IN";
+ speechSynthesis.speak(msg);
+}
+
+function answer(q){
+ q=q.toLowerCase();
+ let a="माफ कीजिए, मैं अभी यह जवाब नहीं जानता।";
+
+ if(q.includes("नमस्ते") || q.includes("हेलो"))
+ a="नमस्ते! मैं आपका JARVIS असिस्टेंट हूँ।";
+
+ else if(q.includes("नाम"))
+ a="मेरा नाम JARVIS AI है।";
+
+ else if(q.includes("समय"))
+ a="अभी समय है "+new Date().toLocaleTimeString("hi-IN");
+
+ else if(q.includes("तारीख"))
+ a="आज की तारीख है "+new Date().toLocaleDateString("hi-IN");
+
+ else if(q.includes("कैसे हो"))
+ a="मैं बिल्कुल ठीक हूँ। आप कैसे हैं?";
+
+ document.getElementById("output").innerText=a;
+ speak(a);
+}
+
+function ask(){
+ let q=document.getElementById("question").value;
+ if(q.trim()) answer(q);
+}
+
+function startListening(){
+ const SpeechRecognition=window.SpeechRecognition || window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+ alert("इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है।");
+ return;
+ }
+ let recognition=new SpeechRecognition();
+ recognition.lang="hi-IN";
+ recognition.onresult=function(event){
+ let q=event.results[0][0].transcript;
+ document.getElementById("question").value=q;
+ answer(q);
+ };
+ recognition.start();
+}
+</script>
+</body>
+</html>
